@@ -1,0 +1,168 @@
+<!-- Section Header -->
+<div class="flex justify-between items-center flex-wrap gap-4 mb-6">
+  <h2 class="text-3xl font-extrabold bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
+    Budget Planning
+  </h2>
+  <button
+    class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-500 to-purple-600 shadow-md hover:-translate-y-1 hover:shadow-xl transition flex items-center gap-2"
+    (click)="showBudgetModal = true"
+  >
+    <span class="text-lg">🎯</span>
+    Create Budget
+  </button>
+</div>
+
+<!-- Budget Modal -->
+<div class="fixed inset-0 flex items-center justify-center z-[1000]" *ngIf="showBudgetModal">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" (click)="showBudgetModal = false"></div>
+
+  <!-- Dialog -->
+  <div
+    class="relative w-[92vw] max-w-[680px] bg-white rounded-2xl border border-slate-200 shadow-2xl p-8 z-10 max-h-[90vh] overflow-auto animate-fadeIn"
+  >
+    <!-- Modal Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-xl font-bold text-slate-900">Create Budget</h3>
+      <button
+        class="text-slate-600 hover:text-red-600 hover:bg-slate-100 rounded-lg p-2 transition"
+        (click)="showBudgetModal = false"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold text-slate-900">Budget Name</label>
+          <input
+            type="text"
+            placeholder="Groceries, Rent..."
+            class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold text-slate-900">Category</label>
+          <select
+            class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          >
+            <option value="">Select Category (optional)</option>
+            <option *ngFor="let cat of categories" [value]="cat.name">{{ cat.name }}</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold text-slate-900">Budget Amount</label>
+          <input
+            type="number"
+            placeholder="0.00"
+            required
+            class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold text-slate-900">Already Spent</label>
+          <input
+            type="number"
+            placeholder="0.00"
+            class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          />
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex justify-end gap-4 sm:col-span-2 mt-6">
+        <button
+          type="button"
+          class="px-6 py-3 rounded-xl font-semibold border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-200 transition"
+          (click)="showBudgetModal = false"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-500 to-purple-600 shadow-md hover:-translate-y-1 hover:shadow-xl transition"
+        >
+          Save Budget
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Budget Overview -->
+<div class="grid grid-cols-[auto_1fr] gap-12 bg-white p-8 rounded-2xl border border-slate-200 shadow-lg mb-10">
+  <!-- Circle Progress -->
+  <div class="relative w-[200px] h-[200px]">
+    <svg class="w-full h-full -rotate-90">
+      <defs>
+        <linearGradient id="budgetGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#667eea"></stop>
+          <stop offset="100%" stop-color="#764ba2"></stop>
+        </linearGradient>
+      </defs>
+      <circle cx="100" cy="100" r="90" class="fill-none stroke-slate-200 stroke-[10]"></circle>
+      <circle
+        cx="100"
+        cy="100"
+        r="90"
+        class="fill-none stroke-[10] stroke-linecap-round transition-all duration-700"
+        [attr.stroke-dasharray]="budgetProgress + ' ' + (565 - budgetProgress)"
+        stroke="url(#budgetGradient)"
+      ></circle>
+    </svg>
+    <div class="absolute inset-0 flex flex-col items-center justify-center">
+      <div class="text-4xl font-extrabold text-slate-900">{{ budgetPercentage }}%</div>
+      <div class="text-slate-600 font-semibold">Used</div>
+    </div>
+  </div>
+
+  <!-- Details -->
+  <div class="flex flex-col justify-center gap-6">
+    <div class="flex justify-between items-center p-4 rounded-xl bg-gradient-to-r from-slate-50 to-slate-200">
+      <span class="text-slate-600 font-semibold text-lg">💸 Total Spent</span>
+      <span class="text-red-600 font-bold text-xl">${{ budgetSpent }}</span>
+    </div>
+    <div class="flex justify-between items-center p-4 rounded-xl bg-gradient-to-r from-slate-50 to-slate-200">
+      <span class="text-slate-600 font-semibold text-lg">💰 Remaining</span>
+      <span class="text-green-600 font-bold text-xl">${{ budgetRemaining }}</span>
+    </div>
+    <div class="flex justify-between items-center p-4 rounded-xl bg-gradient-to-r from-slate-50 to-slate-200">
+      <span class="text-slate-600 font-semibold text-lg">🎯 Total Budget</span>
+      <span class="text-indigo-600 font-bold text-xl">${{ budgetTotal }}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Category Budgets -->
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-lg">
+  <h3 class="text-xl font-bold text-slate-900 mb-6">Category Budgets</h3>
+  <div
+    class="flex items-center gap-6 py-4 border-b border-slate-200 last:border-0"
+    *ngFor="let budget of categoryBudgets"
+  >
+    <div class="flex items-center gap-4 min-w-[200px]">
+      <div class="w-12 h-12 flex items-center justify-center rounded-xl text-2xl" [style.background]="budget.color">
+        {{ budget.icon }}
+      </div>
+      <div>
+        <h4 class="font-semibold text-slate-900">{{ budget.name }}</h4>
+        <p class="text-sm text-slate-600">${{ budget.spent }} of ${{ budget.budget }}</p>
+      </div>
+    </div>
+
+    <div class="flex-1 h-3 rounded-full bg-slate-200 overflow-hidden">
+      <div class="h-3 rounded-full" [style.width.%]="budget.percentage" [style.background]="budget.color"></div>
+    </div>
+
+    <div class="text-slate-900 font-semibold w-12 text-right">{{ budget.percentage }}%</div>
+    <div>
+      <button class="p-2 rounded-lg hover:bg-indigo-100 transition">✏️</button>
+    </div>
+  </div>
+</div>
+

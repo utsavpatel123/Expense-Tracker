@@ -1,0 +1,65 @@
+<!-- Header -->
+<div class="flex justify-between items-center mb-6">
+  <h2 class="text-2xl font-bold text-gray-800">Manage Categories</h2>
+  <button (click)="showCategoryModal = true"
+    class="flex items-center gap-2 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+    ➕ Add Category
+  </button>
+</div>
+
+<!-- Modal (Hidden by default) -->
+<div *ngIf="showCategoryModal" class="fixed inset-0 flex items-center justify-center z-50">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black bg-opacity-50" (click)="showCategoryModal = false"></div>
+
+  <!-- Modal Box -->
+  <div class="relative bg-white p-6 rounded-2xl shadow-lg w-full max-w-lg z-10">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-semibold">Add Category</h3>
+      <button (click)="showCategoryModal = false"
+        class="text-gray-500 hover:text-gray-700">✕</button>
+    </div>
+
+    <form class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="block font-medium mb-1">Name</label>
+        <input type="text" placeholder="e.g., Groceries"
+          class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-300 outline-none">
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Icon</label>
+        <input type="text" placeholder="Emoji like 🛒"
+          class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-300 outline-none">
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Planned Amount</label>
+        <input type="number" placeholder="0.00"
+          class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-300 outline-none">
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Color</label>
+        <input type="text" placeholder="CSS gradient or color"
+          class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-300 outline-none">
+      </div>
+    </form>
+
+    <div class="flex justify-end mt-4 gap-3">
+      <button type="button" (click)="showCategoryModal = false"
+        class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300">Cancel</button>
+      <button type="submit" class="px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600">Save Category</button>
+    </div>
+  </div>
+</div>
+
+<!-- Static Category List -->
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 mt-6">
+  <div class="bg-white p-5 rounded-2xl border border-gray-200 flex items-center gap-4 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+       *ngFor="let category of categories">
+    <div class="w-14 h-14 rounded-xl flex items-center justify-center text-xl text-white"
+         [style.background]="category.color">{{ category.icon }}</div>
+    <div class="flex-1">
+      <h4 class="font-bold text-gray-900">{{ category.name }}</h4>
+      <p class="text-gray-600">${{ category.amount }}</p>
+    </div>
+  </div>
+</div>

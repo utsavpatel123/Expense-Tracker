@@ -1,0 +1,18 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-200">
+
+  <!-- Header -->
+  <app-dashboard-header></app-dashboard-header>
+
+  <!-- Main layout (Sidebar + Content) -->
+  <div class="grid grid-cols-[240px_1fr] h-[calc(100dvh-90px)] relative overflow-hidden">
+
+    <!-- Sidebar -->
+    <app-dashboard-sidebar></app-dashboard-sidebar>
+
+    <!-- Main Content -->
+    <main class="p-6 overflow-y-auto">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>

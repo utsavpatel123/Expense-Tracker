@@ -1,0 +1,147 @@
+<!-- Section Header -->
+<div class="flex justify-between items-center flex-wrap gap-4 mb-6">
+  <h2
+    class="text-3xl font-extrabold bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent"
+  >
+    Expense Management
+  </h2>
+  <button
+    (click)="toggleExpenseModal()"
+    class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-500 to-purple-600 shadow-md hover:-translate-y-1 hover:shadow-xl transition flex items-center gap-2"
+  >
+    <span class="text-lg">➕</span>
+    Add New Expense
+  </button>
+</div>
+
+<!-- Expense Modal -->
+<div
+  *ngIf="showExpenseModal"
+  class="fixed inset-0 flex items-center justify-center z-[1000]"
+>
+  <!-- Backdrop -->
+  <div
+    class="absolute inset-0 bg-black/50 backdrop-blur-sm"
+    (click)="toggleExpenseModal()"
+  ></div>
+
+  <!-- Dialog -->
+  <div
+    class="relative w-[92vw] max-w-[680px] bg-white rounded-2xl border border-slate-200 shadow-2xl p-8 z-10 max-h-[90vh] overflow-auto animate-fadeIn"
+  >
+    <!-- Modal Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-xl font-bold text-slate-900">Add New Expense</h3>
+      <button
+        class="text-slate-600 hover:text-red-600 hover:bg-slate-100 rounded-lg p-2 transition"
+        (click)="toggleExpenseModal()"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form #expenseForm="ngForm" (ngSubmit)="onSubmit(expenseForm)" class="grid gap-6 sm:grid-cols-2">
+      <div class="flex flex-col gap-2">
+        <label class="font-semibold text-slate-900">Amount</label>
+        <input
+          type="number"
+          name="amount"
+          ngModel
+          placeholder="0.00"
+          required
+          class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+        />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label class="font-semibold text-slate-900">Category</label>
+        <select
+          name="category"
+          ngModel
+          required
+          class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+        >
+          <option value="">Select Category</option>
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label class="font-semibold text-slate-900">Date</label>
+        <input
+          type="date"
+          name="date"
+          ngModel
+          required
+          class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+        />
+      </div>
+
+      <div class="flex flex-col gap-2 sm:col-span-2">
+        <label class="font-semibold text-slate-900">Description</label>
+        <input
+          type="text"
+          name="description"
+          ngModel
+          placeholder="Enter description"
+          class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+        />
+      </div>
+
+      <!-- Form Actions -->
+      <div class="flex justify-end gap-4 sm:col-span-2">
+        <button
+          type="button"
+          class="px-6 py-3 rounded-xl font-semibold border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-200 transition"
+          (click)="toggleExpenseModal()"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          [disabled]="expenseForm.invalid"
+          class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-500 to-purple-600 shadow-md hover:-translate-y-1 hover:shadow-xl transition"
+        >
+          Save Expense
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<div *ngIf="expenses.length > 0; else noExpenses" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+  <div
+    *ngFor="let expense of expenses; let i = index"
+    class="bg-white p-6 rounded-2xl border border-slate-200 grid grid-cols-[auto_1fr_auto_auto] items-center gap-4 transition hover:-translate-y-1 hover:shadow-lg"
+  >
+    <div class="w-14 h-14 rounded-xl flex items-center justify-center text-xl text-white bg-indigo-500">💰</div>
+    <div class="min-w-0">
+      <h4 class="font-extrabold text-slate-900 truncate">{{ expense.description }}</h4>
+      <p class="text-slate-600 text-sm truncate">{{ expense.category }} • {{ expense.date }}</p>
+    </div>
+    <div class="font-extrabold text-red-600 text-lg">₹{{ expense.amount }}</div>
+    <div class="flex gap-2">
+      <button  class="p-2 rounded-lg hover:bg-indigo-100 transition">✏️</button>
+      <button class="p-2 rounded-lg hover:bg-red-100 transition">🗑️</button>
+    </div>
+  </div>
+</div>
+
+<!-- Empty State -->
+<ng-template #noExpenses>
+  <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-600">
+    <div class="text-4xl mb-2">🧾</div>
+    <h3 class="text-xl font-bold text-slate-900 mb-2">No expenses yet</h3>
+    <p class="mb-4">Add your first expense to start tracking your spending.</p>
+    <button
+      (click)="toggleExpenseModal()"
+      class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-500 to-purple-600 shadow-md hover:-translate-y-1 hover:shadow-xl transition flex items-center gap-2"
+    >
+      <span class="text-lg">➕</span>
+      Add Expense
+    </button>
+  </div>
+</ng-template>

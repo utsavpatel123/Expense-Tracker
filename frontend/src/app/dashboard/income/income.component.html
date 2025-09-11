@@ -1,0 +1,147 @@
+<!-- Section Header -->
+<div class="flex justify-between items-center flex-wrap gap-4 mb-6">
+  <h2 class="text-3xl font-extrabold bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">
+    Income Management
+  </h2>
+  <button
+    class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-green-500 to-emerald-600 shadow-md hover:-translate-y-1 hover:shadow-xl transition flex items-center gap-2"
+    (click)="showIncomeModal = true"
+  >
+    <span class="text-lg">➕</span>
+    Add Income
+  </button>
+</div>
+
+<!-- Income Modal -->
+<div class="fixed inset-0 flex items-center justify-center z-[1000]" *ngIf="showIncomeModal">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" (click)="showIncomeModal = false"></div>
+
+  <!-- Dialog -->
+  <div
+    class="relative w-[92vw] max-w-[680px] bg-white rounded-2xl border border-slate-200 shadow-2xl p-8 z-10 max-h-[90vh] overflow-auto animate-fadeIn"
+  >
+    <!-- Modal Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-xl font-bold text-slate-900">Add Income</h3>
+      <button
+        class="text-slate-600 hover:text-red-600 hover:bg-slate-100 rounded-lg p-2 transition"
+        (click)="showIncomeModal = false"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold text-slate-900">Amount</label>
+          <input
+            type="number"
+            placeholder="0.00"
+            required
+            class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-200"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold text-slate-900">Source</label>
+          <input
+            type="text"
+            placeholder="Salary, Bonus..."
+            required
+            class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-200"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold text-slate-900">Date</label>
+          <input
+            type="date"
+            required
+            class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-200"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2 sm:col-span-2">
+          <label class="font-semibold text-slate-900">Notes</label>
+          <input
+            type="text"
+            placeholder="Optional notes"
+            class="p-4 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-200"
+          />
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex justify-end gap-4 sm:col-span-2 mt-6">
+        <button
+          type="button"
+          class="px-6 py-3 rounded-xl font-semibold border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-200 transition"
+          (click)="showIncomeModal = false"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-green-500 to-emerald-600 shadow-md hover:-translate-y-1 hover:shadow-xl transition"
+        >
+          Add Income
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Income Stats -->
+<div class="grid gap-8 sm:grid-cols-2 mb-10">
+  <div
+    class="bg-white p-6 rounded-2xl border border-slate-200 shadow-lg flex items-center gap-4"
+  >
+    <div
+      class="w-14 h-14 flex items-center justify-center rounded-xl text-2xl text-white"
+      style="background: linear-gradient(135deg, #43e97b, #38f9d7)"
+    >
+      💰
+    </div>
+    <div>
+      <h3 class="text-2xl font-extrabold">$8,500</h3>
+      <p class="text-slate-600">Total Income This Month</p>
+    </div>
+  </div>
+
+  <div
+    class="bg-white p-6 rounded-2xl border border-slate-200 shadow-lg flex items-center gap-4"
+  >
+    <div
+      class="w-14 h-14 flex items-center justify-center rounded-xl text-2xl text-white"
+      style="background: linear-gradient(135deg, #4facfe, #00f2fe)"
+    >
+      📈
+    </div>
+    <div>
+      <h3 class="text-2xl font-extrabold">$102,000</h3>
+      <p class="text-slate-600">Annual Income</p>
+    </div>
+  </div>
+</div>
+
+<!-- Income Sources -->
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-lg">
+  <h3 class="text-xl font-bold text-slate-900 mb-6">Income Sources</h3>
+  <div
+    class="flex justify-between items-center py-4 border-b border-slate-200 last:border-0"
+    *ngFor="let source of incomeSources"
+  >
+    <div class="flex items-center gap-4">
+      <div class="text-2xl">{{ source.icon }}</div>
+      <div>
+        <h4 class="font-semibold text-slate-900">{{ source.name }}</h4>
+        <p class="text-sm text-slate-600">{{ source.frequency }}</p>
+      </div>
+    </div>
+    <div class="font-bold text-green-600 text-lg">${{ source.amount }}</div>
+  </div>
+</div>
+
